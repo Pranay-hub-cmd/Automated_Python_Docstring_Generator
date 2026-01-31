@@ -1,0 +1,20 @@
+repos:
+  - repo: local
+    hooks:
+      - id: docugenius-validate
+        name: Validate Python docstrings
+        entry: python3 ducugenius_cli.py
+        args:
+          [--min-coverage, "90", --min-compliance, "85"]
+        language: system
+        types: [python]
+        pass_filenames: true
+        exclude: >
+          (?x)^(
+            validator\.py|
+            ducugenius_cli\.py|
+            streamlit_app\.py|
+            venv/.*|
+            __pycache__/.*|
+            \..*
+          )$

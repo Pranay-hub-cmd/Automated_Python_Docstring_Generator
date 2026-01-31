@@ -1,0 +1,26 @@
+name: Docstring Validation
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install pydocstyle
+
+      - name: Run DocuGenius validation
+        run: |
+          python ducugenius_cli.py demo.py --min-coverage 90 --min-compliance 85
